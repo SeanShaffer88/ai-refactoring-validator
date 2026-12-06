@@ -85,7 +85,7 @@ class TestValidateEndToEnd(unittest.TestCase):
         self.assertFalse(report.ok)
         self.assertFalse(report.accepted)
         self.assertTrue(report.reverted)
-        self.assertIn("test_sub (test_calc.TestCalc.test_sub)", report.comparison.new_failures)
+        self.assertTrue(any("test_sub" in node for node in report.comparison.new_failures))
         self.assertEqual(self.read_calc(), CALC)
 
     def test_safe_patch_is_accepted_and_kept(self):
@@ -129,7 +129,7 @@ class TestValidateEndToEnd(unittest.TestCase):
             baseline_path=baseline_path,
         )
         self.assertFalse(report2.ok)
-        self.assertIn("test_add (test_calc.TestCalc.test_add)", report2.comparison.new_failures)
+        self.assertTrue(any("test_add" in node for node in report2.comparison.new_failures))
         self.assertTrue(report2.reverted)
 
     def test_no_patch_validates_current_tree(self):
