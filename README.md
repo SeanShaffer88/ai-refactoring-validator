@@ -1,5 +1,7 @@
 # ai-refactoring-validator
 
+[![CI](https://github.com/SeanShaffer88/ai-refactoring-validator/actions/workflows/ci.yml/badge.svg)](https://github.com/SeanShaffer88/ai-refactoring-validator/actions/workflows/ci.yml)
+
 Automatically cross-checks AI-generated code edits against your project's existing unit test suite before accepting changes.
 
 The validator runs your test suite on the pre-edit tree (baseline), applies the AI-generated patch, runs the suite again, and compares the results. If the edit introduces **new** test failures, the change is rejected and automatically reverted. Pre-existing failures are reported separately and never block acceptance.
